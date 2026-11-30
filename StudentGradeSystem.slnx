@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="StudentGradeSystem.Api/StudentGradeSystem.Api.csproj" />
+  <Project Path="StudentGradeSystem.Database/StudentGradeSystem.Database.csproj" />
+  <Project Path="StudentGradeSystem.Domain/StudentGradeSystem.Domain.csproj" />
+  <Project Path="StudentGradeSystem.Shared/StudentGradeSystem.Shared.csproj" />
+</Solution>
