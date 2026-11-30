@@ -14,4 +14,13 @@
 	  <Folder Include="Features\Report\" />
 	</ItemGroup>
 
+	<ItemGroup>
+	  <PackageReference Include="ClosedXML" Version="0.105.1" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\StudentGradeSystem.Database\StudentGradeSystem.Database.csproj" />
+	  <ProjectReference Include="..\StudentGradeSystem.Shared\StudentGradeSystem.Shared.csproj" />
+	</ItemGroup>
+
 </Project>
