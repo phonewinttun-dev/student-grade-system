@@ -1,6 +1,71 @@
 @StudentGradeSystem.Api_HostAddress = http://localhost:5134
 
-GET {{StudentGradeSystem.Api_HostAddress}}/weatherforecast/
+### List all students
+GET {{StudentGradeSystem.Api_HostAddress}}/api/student
 Accept: application/json
+
+###
+
+### Get student by ID
+GET {{StudentGradeSystem.Api_HostAddress}}/api/student/1
+Accept: application/json
+
+###
+
+### Create a student
+POST {{StudentGradeSystem.Api_HostAddress}}/api/student
+Content-Type: application/json
+
+{
+  "studentNo": "STU-011",
+  "name": "Kevin Hart"
+}
+
+###
+
+### List all subjects
+GET {{StudentGradeSystem.Api_HostAddress}}/api/subject
+Accept: application/json
+
+###
+
+### Create a subject
+POST {{StudentGradeSystem.Api_HostAddress}}/api/subject
+Content-Type: application/json
+
+{
+  "code": "ART",
+  "name": "Art"
+}
+
+###
+
+### List all grades
+GET {{StudentGradeSystem.Api_HostAddress}}/api/grade
+Accept: application/json
+
+###
+
+### List grades for student 1
+GET {{StudentGradeSystem.Api_HostAddress}}/api/grade/student/1
+Accept: application/json
+
+###
+
+### Create or update a grade
+POST {{StudentGradeSystem.Api_HostAddress}}/api/grade
+Content-Type: application/json
+
+{
+  "studentId": 1,
+  "subjectId": 1,
+  "score": 95
+}
+
+###
+
+### Download Excel grade report
+GET {{StudentGradeSystem.Api_HostAddress}}/api/report/grades
+Accept: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
 
 ###
