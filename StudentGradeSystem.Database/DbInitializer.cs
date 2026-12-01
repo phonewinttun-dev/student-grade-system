@@ -15,44 +15,43 @@ public class DbInitializer
 
         List<TblStudent> students =
         [
-            new() { StudentNo = "STU-001", Name = "Alice Johnson" },
-            new() { StudentNo = "STU-002", Name = "Bob Smith" },
-            new() { StudentNo = "STU-003", Name = "Charlie Brown" },
-            new() { StudentNo = "STU-004", Name = "Diana Prince" },
-            new() { StudentNo = "STU-005", Name = "Ethan Hunt" },
-            new() { StudentNo = "STU-006", Name = "Fiona Gallagher" },
-            new() { StudentNo = "STU-007", Name = "George Miller" },
-            new() { StudentNo = "STU-008", Name = "Hannah Abbott" },
-            new() { StudentNo = "STU-009", Name = "Ivan Petrov" },
-            new() { StudentNo = "STU-010", Name = "Julia Roberts" }
+            new() { StudentNo = "STU-001", Name = "Aung Aung" },
+            new() { StudentNo = "STU-002", Name = "Kyaw Kyaw" },
+            new() { StudentNo = "STU-003", Name = "Hla Hla" },
+            new() { StudentNo = "STU-004", Name = "Hsu Hsu" },
+            new() { StudentNo = "STU-005", Name = "Min Min" },
+            new() { StudentNo = "STU-006", Name = "Su Su" },
+            new() { StudentNo = "STU-007", Name = "Zaw Zaw" },
+            new() { StudentNo = "STU-008", Name = "Aye Aye" },
+            new() { StudentNo = "STU-009", Name = "Thura" },
+            new() { StudentNo = "STU-010", Name = "May May" }
         ];
 
         List<TblSubject> subjects =
         [
-            new() { Code = "MATH", Name = "Mathematics" },
+            new() { Code = "MYAN", Name = "Myanmar" },
             new() { Code = "ENG", Name = "English" },
-            new() { Code = "SCI", Name = "Science" },
-            new() { Code = "HIST", Name = "History" },
-            new() { Code = "CS", Name = "Computer Science" }
+            new() { Code = "MATH", Name = "Maths" },
+            new() { Code = "SCI", Name = "Science" }
         ];
 
         db.Students.AddRange(students);
         db.Subjects.AddRange(subjects);
         db.SaveChanges();
 
-        // Deterministic scores (10 students x 5 subjects), including some < 50 for red highlight in Excel
+        // Deterministic scores (10 students x 4 subjects), including some < 50 for red highlight in Excel
         decimal[,] scores =
         {
-            { 92, 88, 95, 84, 96 }, // Alice   (A)
-            { 74, 68, 71, 65, 79 }, // Bob     (B)
-            { 42, 55, 48, 60, 52 }, // Charlie (C, with <50 cells)
-            { 85, 91, 89, 87, 93 }, // Diana   (A)
-            { 38, 44, 41, 49, 46 }, // Ethan   (F, all <50)
-            { 66, 72, 69, 75, 70 }, // Fiona   (B)
-            { 54, 47, 58, 52, 61 }, // George  (C, one <50)
-            { 81, 84, 78, 82, 88 }, // Hannah  (A)
-            { 35, 51, 43, 48, 55 }, // Ivan    (F, with <50 cells)
-            { 77, 79, 82, 74, 80 }  // Julia   (B)
+            { 92, 88, 95, 84 }, // Aung Aung (A)
+            { 74, 68, 71, 65 }, // Kyaw Kyaw (B)
+            { 42, 55, 48, 60 }, // Hla Hla   (C, with <50 cells)
+            { 85, 91, 89, 87 }, // Hsu Hsu   (A)
+            { 38, 44, 41, 49 }, // Min Min   (F, all <50)
+            { 66, 72, 69, 75 }, // Su Su     (B)
+            { 54, 47, 58, 52 }, // Zaw Zaw   (C, one <50)
+            { 81, 84, 78, 82 }, // Aye Aye   (A)
+            { 35, 51, 43, 48 }, // Thura     (F, with <50 cells)
+            { 77, 79, 82, 74 }  // May May   (B)
         };
 
         List<TblGrade> grades = [];
