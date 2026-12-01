@@ -1,6 +1,11 @@
 ﻿namespace StudentGradeSystem.Domain.Features.Grade;
 
-public sealed record UpsertGradeRequest(int StudentId, int SubjectId, decimal Score);
+public class UpsertGradeRequest
+{
+    public int StudentId { get; set; }
+    public int SubjectId { get; set; }
+    public decimal Score { get; set; }
+}
 
 public sealed record GradeResponseModel(
     int Id,
