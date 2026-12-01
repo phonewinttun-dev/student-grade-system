@@ -4,11 +4,18 @@ using StudentGradeSystem.Shared;
 
 namespace StudentGradeSystem.Domain.Features.Subject;
 
-public class SubjectService(AppDbContext db) : ISubjectService
+public class SubjectService : ISubjectService
 {
+    private readonly AppDbContext _db;
+
+    public SubjectService(AppDbContext db)
+    {
+        _db = db;
+    }
+
     public async Task<Result<List<SubjectResponseModel>>> GetAllAsync()
     {
-        var subjects = await db.Subjects
+        var subjects = await _db.Subjects
             .AsNoTracking()
             .OrderBy(s => s.Code)
             .Select(s => new SubjectResponseModel(s.Id, s.Code, s.Name))
@@ -19,7 +26,7 @@ public class SubjectService(AppDbContext db) : ISubjectService
 
     public async Task<Result<SubjectResponseModel>> GetByIdAsync(int id)
     {
-        var subject = await db.Subjects
+        var subject = await _db.Subjects
             .AsNoTracking()
             .Where(s => s.Id == id)
             .Select(s => new SubjectResponseModel(s.Id, s.Code, s.Name))
@@ -40,7 +47,7 @@ public class SubjectService(AppDbContext db) : ISubjectService
         var code = request.Code.Trim().ToUpperInvariant();
         var name = request.Name.Trim();
 
-        var exists = await db.Subjects.AnyAsync(s => s.Code == code);
+        var exists = await _db.Subjects.AnyAsync(s => s.Code == code);
         if (exists)
             return Result<SubjectResponseModel>.Failure($"Subject code '{code}' already exists.");
 
@@ -50,8 +57,8 @@ public class SubjectService(AppDbContext db) : ISubjectService
             Name = name
         };
 
-        db.Subjects.Add(entity);
-        await db.SaveChangesAsync();
+        _db.Subjects.Add(entity);
+        await _db.SaveChangesAsync();
 
         var model = new SubjectResponseModel(entity.Id, entity.Code, entity.Name);
         return Result<SubjectResponseModel>.Success(model, "Subject created successfully.");

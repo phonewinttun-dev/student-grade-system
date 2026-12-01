@@ -2,8 +2,11 @@ using Microsoft.EntityFrameworkCore;
 
 namespace StudentGradeSystem.Database.AppDbContextModels;
 
-public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
+public class AppDbContext : DbContext
 {
+    public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
+    {
+    }
     public DbSet<TblStudent> Students => Set<TblStudent>();
     public DbSet<TblSubject> Subjects => Set<TblSubject>();
     public DbSet<TblGrade> Grades => Set<TblGrade>();

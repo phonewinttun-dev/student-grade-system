@@ -4,11 +4,18 @@ using StudentGradeSystem.Shared;
 
 namespace StudentGradeSystem.Domain.Features.Student;
 
-public class StudentService(AppDbContext db) : IStudentService
+public class StudentService : IStudentService
 {
+    private readonly AppDbContext _db;
+
+    public StudentService(AppDbContext db)
+    {
+        _db = db;
+    }
+
     public async Task<Result<List<StudentResponseModel>>> GetAllAsync()
     {
-        var students = await db.Students
+        var students = await _db.Students
             .AsNoTracking()
             .OrderBy(s => s.StudentNo)
             .Select(s => new StudentResponseModel(s.Id, s.StudentNo, s.Name))
@@ -19,7 +26,7 @@ public class StudentService(AppDbContext db) : IStudentService
 
     public async Task<Result<StudentResponseModel>> GetByIdAsync(int id)
     {
-        var student = await db.Students
+        var student = await _db.Students
             .AsNoTracking()
             .Where(s => s.Id == id)
             .Select(s => new StudentResponseModel(s.Id, s.StudentNo, s.Name))
@@ -40,7 +47,7 @@ public class StudentService(AppDbContext db) : IStudentService
         var studentNo = request.StudentNo.Trim();
         var name = request.Name.Trim();
 
-        var exists = await db.Students.AnyAsync(s => s.StudentNo == studentNo);
+        var exists = await _db.Students.AnyAsync(s => s.StudentNo == studentNo);
         if (exists)
             return Result<StudentResponseModel>.Failure($"Student number '{studentNo}' already exists.");
 
@@ -50,8 +57,8 @@ public class StudentService(AppDbContext db) : IStudentService
             Name = name
         };
 
-        db.Students.Add(entity);
-        await db.SaveChangesAsync();
+        _db.Students.Add(entity);
+        await _db.SaveChangesAsync();
 
         var model = new StudentResponseModel(entity.Id, entity.StudentNo, entity.Name);
         return Result<StudentResponseModel>.Success(model, "Student created successfully.");

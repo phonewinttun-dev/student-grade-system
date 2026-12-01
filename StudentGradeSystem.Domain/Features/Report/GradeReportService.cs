@@ -4,16 +4,25 @@ using StudentGradeSystem.Shared;
 
 namespace StudentGradeSystem.Domain.Features.Report;
 
-public class GradeReportService(AppDbContext db, IGradeReportExporter exporter) : IGradeReportService
+public class GradeReportService : IGradeReportService
 {
+    private readonly AppDbContext _db;
+    private readonly IGradeReportExporter _exporter;
+
+    public GradeReportService(AppDbContext db, IGradeReportExporter exporter)
+    {
+        _db = db;
+        _exporter = exporter;
+    }
+
     public async Task<Result<byte[]>> GenerateExcelReportAsync()
     {
-        var subjects = await db.Subjects
+        var subjects = await _db.Subjects
             .AsNoTracking()
             .OrderBy(s => s.Code)
             .ToListAsync();
 
-        var students = await db.Students
+        var students = await _db.Students
             .AsNoTracking()
             .Include(s => s.Grades)
             .OrderBy(s => s.StudentNo)
@@ -57,7 +66,7 @@ public class GradeReportService(AppDbContext db, IGradeReportExporter exporter) 
                 letter));
         }
 
-        byte[] fileBytes = exporter.Export(subjectNames, rows);
+        byte[] fileBytes = _exporter.Export(subjectNames, rows);
         return Result<byte[]>.Success(fileBytes);
     }
 }
